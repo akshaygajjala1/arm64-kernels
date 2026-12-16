@@ -1,6 +1,7 @@
 #include "abi.h"
 
-ENTRY(decode_utf8)
+.globl C(decode_utf8)
+C(decode_utf8):
     mov x1, x0
     ldrb w0, [x1], #1
     cmp w0, #128

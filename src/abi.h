@@ -7,4 +7,3 @@
 #endif
 .text
 .p2align 2
-#define ENTRY(name) .globl C(name) ; C(name):
