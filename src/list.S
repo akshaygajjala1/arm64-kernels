@@ -37,3 +37,17 @@ C(pop_front):
 2:  mov x0, x1
     b C(free)
 3:  ret
+
+.globl C(sum_from)
+C(sum_from):
+    mov x1, xzr
+    mov x2, xzr
+1:  cbz x0, 2f
+    ldp x3, x4, [x0]
+    add x2, x2, x3
+    eor x4, x4, x1          // next = neighbors XOR previous
+    mov x1, x0
+    mov x0, x4
+    b 1b
+2:  mov x0, x2
+    ret
