@@ -12,3 +12,10 @@ build/%: tests/%.c $(ASM) $(wildcard src/*.h)
 
 clean:
 	rm -rf build
+
+.PHONY: elf
+elf:
+	@mkdir -p build/elf
+	@set -e; for s in $(ASM); do \
+		clang --target=aarch64-linux-gnu -c $$s -o build/elf/$$(basename $$s .S).o; \
+	done
