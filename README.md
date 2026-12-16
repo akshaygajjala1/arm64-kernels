@@ -23,3 +23,14 @@ Run `make test` on Apple Silicon or little-endian Linux ARM64 with a C11 compile
 Reworked from Akshay Gajjala’s CS 429 assembly exercises at revision `81a8799`. This standalone version changes the interfaces and instruction choices and uses independent tests. The course template, grading binaries and verifier stay in the original repository. This is separate from the class submission.
 
 See the [isolated host procedure](SANDBOX.md) for an optional Graviton run.
+
+## Local check
+
+On macOS 26.6 arm64 with Apple Clang 21.0.0 at `-O2`, `make clean && make test && make elf` passed seven native executables and produced five AArch64 ELF objects.
+
+- All 1,112,064 Unicode scalar values matched libc byte for byte and round-tripped. Separate checks covered surrogates, output canaries and a guard page.
+- The cache agreed with a timestamp model for 100,000 seeded accesses after warm-up.
+- List sums matched from both ends through 1,024 removals. The tree reached depth 1,025 with the longest branch on either side.
+- Ticket comparisons distinguished positive and negative zero and skipped a modified padding byte.
+
+Linux execution and hosted CI remain unverified.
