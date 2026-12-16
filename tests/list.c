@@ -12,4 +12,13 @@ int main(void) {
     pop_front(&list);
     pop_front(&list);
     assert(!list.first && !list.last);
+
+    for (unsigned i = 1; i <= 1024; ++i) assert(push_front(&list, i));
+    for (unsigned i = 1024; i; --i) {
+        assert(list.first->value == i && list.last->value == 1);
+        assert(sum_from(list.first) == i * (i + 1) / 2);
+        assert(sum_from(list.last) == sum_from(list.first));
+        pop_front(&list);
+    }
+    assert(!list.first && !list.last);
 }
