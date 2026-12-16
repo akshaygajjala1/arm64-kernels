@@ -21,3 +21,5 @@ Run `make test` on Apple Silicon or little-endian Linux ARM64 with a C11 compile
 ## Origin
 
 Reworked from Akshay Gajjala’s CS 429 assembly exercises at revision `81a8799`. This standalone version changes the interfaces and instruction choices and uses independent tests. The course template, grading binaries and verifier stay in the original repository. This is separate from the class submission.
+
+See the [isolated host procedure](SANDBOX.md) for an optional Graviton run.
