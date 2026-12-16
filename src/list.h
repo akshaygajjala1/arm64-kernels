@@ -12,3 +12,4 @@ typedef struct {
 
 // Returns zero on allocation failure, leaving the original list intact.
 int push_front(List *list, uint64_t value);
+void pop_front(List *list);

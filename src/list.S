@@ -21,3 +21,19 @@ C(push_front):
 1:  str x0, [x2, #8]
 2:  mov w0, #1
 3:  ret
+
+.globl C(pop_front)
+C(pop_front):
+    ldr x1, [x0]
+    cbz x1, 3f
+    ldr x2, [x1, #8]
+    str x2, [x0]
+    cbz x2, 1f
+    ldr x3, [x2, #8]
+    eor x3, x3, x1
+    str x3, [x2, #8]
+    b 2f
+1:  str xzr, [x0, #8]
+2:  mov x0, x1
+    b C(free)
+3:  ret
