@@ -6,9 +6,15 @@ jobs:
   native:
     strategy:
       matrix:
-        os: [macos-15, ubuntu-24.04-arm]
+        include:
+          - os: ubuntu-24.04-arm
+            cc: gcc
+          - os: ubuntu-24.04-arm
+            cc: clang
+          - os: macos-15
+            cc: clang
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - run: make test
+      - run: make test CC=${{ matrix.cc }}
       - run: make elf
