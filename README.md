@@ -1,6 +1,6 @@
 # AArch64 assembly exercises
 
-Eight functions adapted from my CS 429 assembly lab. The implementations are in ARMv8-A assembly, with C tests built using GCC or Clang.
+Eight functions adapted from my learnings in an assembly lab. The implementations are in ARMv8-A assembly, with C tests built using GCC or Clang.
 
 ## Functions
 
